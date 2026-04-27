@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>발로란트 개발자 모드</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body class="vscode-dark">
+  <div class="coding-bg" id="bg-code"></div>
+
+  <button id="toggle-sidebar" class="sidebar-trigger">
+    <span class="status-icon"></span> Online_Users
+  </button>
+
+  <header class="app-header">
+    <h1><span class="operator">./</span>VALORANT<span class="extension">.js</span></h1>
+  </header>
+
+  <main class="editor-window">
+    <nav class="editor-tabs">
+      <div class="tab active" data-index="0">agent_01.png</div>
+      <div class="tab" data-index="1">agent_02.png</div>
+      <div class="tab" data-index="2">agent_03.png</div>
+    </nav>
+
+    <div class="editor-body">
+      <section class="viewer-container">
+        <div class="image-viewport" id="image-viewport">
+          <img src="./myImg/img1.jpg" alt="Agent 1" class="active">
+          <img src="./myImg/img2.jpg" alt="Agent 2">
+          <img src="./myImg/img3.jpg" alt="Agent 3">
+        </div>
+      </section>
+
+      <section class="code-content">
+        <div class="post-form console">
+          <div class="console-header">NEW_POST.LOG</div>
+          <input type="text" id="post-title" placeholder="String title = ...">
+          <textarea id="post-content" placeholder="String content = ..."></textarea>
+          <button id="submit-btn">EXECUTE();</button>
+        </div>
+        <div id="post-container"></div>
+      </section>
+    </div>
+  </main>
+
+  <aside class="sidebar" id="sidebar-container">
+    <div class="sidebar-title">SESSIONS</div>
+    <ul id="online-users"></ul>
+  </aside>
+
+  <script src="scripts.js"></script>
+</body>
+</html>

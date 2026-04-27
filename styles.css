@@ -1,0 +1,112 @@
+:root {
+  --bg: #0d1117;
+  --editor: #161b22;
+  --border: #30363d;
+  --text: #c9d1d9;
+  --keyword: #ff7b72;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Consolas', monospace;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* 배경 코딩 효과 */
+.coding-bg {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: -1;
+  opacity: 0.05;
+  white-space: pre;
+  pointer-events: none;
+}
+
+/* 에디터 창 */
+.editor-window {
+  max-width: 950px;
+  margin: 50px auto;
+  background: var(--editor);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+}
+
+/* 탭 디자인 */
+.editor-tabs {
+  background: #0d1117;
+  display: flex;
+  border-bottom: 1px solid var(--border);
+}
+.tab {
+  padding: 10px 20px;
+  font-size: 13px;
+  color: #8b949e;
+  cursor: pointer;
+  border-right: 1px solid var(--border);
+}
+.tab.active {
+  background: var(--editor);
+  color: #fff;
+  border-top: 2px solid var(--keyword);
+}
+
+/* 사진 출력 뷰포트 (잘림 방지 핵심) */
+.viewer-container {
+  width: 100%;
+  height: 450px; /* 고정 높이 설정 */
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.image-viewport {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.image-viewport img {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  /* 비율 유지하며 전체 보여주기 (잘림 방지) */
+  object-fit: contain; 
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.image-viewport img.active {
+  opacity: 1;
+}
+
+/* 사이드바 */
+.sidebar {
+  position: fixed;
+  top: 0; right: -280px;
+  width: 250px; height: 100%;
+  background: var(--bg);
+  border-left: 1px solid var(--border);
+  transition: 0.3s;
+  padding: 20px;
+  z-index: 999;
+}
+.sidebar.active { right: 0; }
+
+.sidebar-trigger {
+  position: fixed;
+  top: 20px; right: 20px;
+  background: #21262d;
+  color: #fff;
+  border: 1px solid var(--border);
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  z-index: 1000;
+}
